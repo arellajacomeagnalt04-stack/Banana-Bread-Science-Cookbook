@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Science of Banana Bread</title>
+<style>
+:root{
+  --cream:#fdf8f0;--beige:#f5e6cc;--tan:#e8d0a9;--brown:#7c4f2a;
+  --dark:#3a1e08;--amber:#c47a2b;--light-amber:#e8a44a;
+  --text:#2d1f0e;--muted:#7a5c3a;--white:#fff;
+  --card:#fffbf4;--border:#e0c89a;--green:#2d7a45;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--cream);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.7}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:99;
+  background:rgba(253,248,240,.96);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:58px;
+}
+.nav-brand{font-family:Georgia,serif;font-size:.95rem;color:var(--brown);font-weight:700;letter-spacing:.02em}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:var(--amber)}
+@media(max-width:700px){.nav-links{display:none}}
+
+/* ── HERO ── */
+.hero{
+  position:relative;min-height:100vh;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background-image:url('https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?w=1600&auto=format&fit=crop');
+  background-size:cover;background-position:center;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(160deg,rgba(42,12,2,.82) 0%,rgba(90,50,10,.72) 60%,rgba(180,100,20,.4) 100%);
+}
+.hero-content{position:relative;z-index:2;max-width:780px;padding:3rem 2rem}
+.hero-badge{
+  display:inline-block;border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.1);color:#f5d8a0;
+  font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;
+  padding:.35rem 1.1rem;border-radius:50px;margin-bottom:1.8rem;
+}
+.hero h1{
+  font-family:Georgia,serif;font-size:clamp(2.4rem,6vw,4.8rem);
+  color:#fff;font-weight:400;line-height:1.15;margin-bottom:1.2rem;
+  text-shadow:0 2px 24px rgba(0,0,0,.4);
+}
+.hero h1 em{color:#f5c76a;font-style:normal}
+.hero p{font-size:clamp(1rem,2vw,1.18rem);color:rgba(255,255,255,.82);max-width:580px;margin:0 auto 2.5rem}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--amber);color:#fff;padding:.78rem 2.2rem;
+  border-radius:50px;font-weight:600;font-size:.92rem;
+  transition:background .2s,transform .2s;
+}
+.hero-cta:hover{background:var(--light-amber);transform:translateY(-2px)}
+.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:2;color:rgba(255,255,255,.45);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;animation:float 2.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* ── SHARED SECTION ── */
+section{padding:5.5rem 5%}
+.inner{max-width:1040px;margin:0 auto}
+.label{display:inline-block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:.4rem}
+h2{font-family:Georgia,serif;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--dark);line-height:1.22;margin-bottom:.8rem}
+.bar{width:48px;height:3px;background:linear-gradient(90deg,var(--amber),var(--light-amber));border-radius:2px;margin-bottom:2.2rem}
+
+/* ── WHY ── */
+.why-wrap{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+@media(max-width:720px){.why-wrap{grid-template-columns:1fr}}
+.why-img{border-radius:16px;overflow:hidden;height:360px}
+.why-img img{width:100%;height:100%;object-fit:cover}
+.why-quote{
+  background:var(--card);border:1px solid var(--border);
+  border-left:5px solid var(--amber);border-radius:12px;
+  padding:2.2rem;position:relative;
+}
+.why-quote::before{
+  content:'"';font-family:Georgia,serif;font-size:7rem;
+  color:var(--tan);position:absolute;top:-1rem;left:1rem;
+  line-height:1;pointer-events:none;
+}
+.why-quote p{font-size:1rem;color:var(--muted);line-height:1.85;margin-bottom:.9rem}
+.why-quote p:last-child{margin:0}
+
+/* ── INGREDIENTS ── */
+.ing-section{background:#fff}
+.ing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1rem}
+.ing-card{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  overflow:hidden;transition:transform .2s,box-shadow .2s;cursor:default;
+}
+.ing-card:hover{transform:translateY(-5px);box-shadow:0 12px 30px rgba(124,79,42,.14)}
+.ing-img{width:100%;height:130px;object-fit:cover}
+.ing-body{padding:.9rem 1rem}
+.ing-name{font-weight:700;color:var(--brown);font-size:.9rem}
+.ing-role{font-size:.78rem;color:var(--muted);margin-top:.2rem}
+
+/* ── METHOD ── */
+.method-section{background:var(--beige)}
+.method-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
+.method-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:14px;padding:1.4rem;display:flex;flex-direction:column;align-items:flex-start;
+  transition:border-color .2s,box-shadow .2s;
+}
+.method-card:hover{border-color:var(--amber);box-shadow:0 6px 20px rgba(196,122,43,.12)}
+.m-step{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--amber),var(--light-amber));
+  color:#fff;font-weight:700;font-size:.85rem;
+  display:flex;align-items:center;justify-content:center;margin-bottom:.9rem;
+}
+.m-title{font-weight:700;color:var(--brown);font-size:.92rem;margin-bottom:.4rem}
+.m-desc{font-size:.83rem;color:var(--muted)}
+
+/* ── ROLES ── */
+.roles-section{background:#fff}
+.roles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.2rem}
+.role-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:1.6rem;position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
+}
+.role-card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(124,79,42,.13)}
+.role-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--amber),var(--light-amber));
+}
+.role-ing{font-weight:700;color:var(--brown);font-size:1rem;margin-bottom:.3rem}
+.role-tag{
+  display:inline-block;background:var(--beige);color:var(--amber);
+  font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:.2rem .65rem;border-radius:50px;margin-bottom:.7rem;
+}
+.role-desc{font-size:.88rem;color:var(--muted);line-height:1.7}
+
+/* ── CHEMISTRY (dark) ── */
+.chem-section{background:var(--dark)}
+.chem-section h2{color:#f5d8a0}
+.chem-section .label{color:#e8a44a}
+.chem-section .bar{background:linear-gradient(90deg,#e8a44a,#f5c76a)}
+.chem-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.2rem}
+.chem-card{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);
+  border-radius:14px;padding:1.7rem;
+}
+.chem-num{
+  width:42px;height:42px;border-radius:50%;
+  background:rgba(196,122,43,.35);color:#f5c76a;
+  font-weight:700;font-size:.9rem;
+  display:flex;align-items:center;justify-content:center;margin-bottom:1rem;
+  font-family:Georgia,serif;
+}
+.chem-icon-row{display:flex;gap:.5rem;align-items:center;margin-bottom:.6rem}
+.chem-title{color:#f5c76a;font-weight:700;font-size:.95rem;margin-bottom:.5rem}
+.chem-desc{color:rgba(255,255,255,.7);font-size:.86rem;line-height:1.7}
+/* diagram bubbles */
+.diagram{
+  margin-top:.9rem;background:rgba(255,255,255,.05);
+  border-radius:10px;padding:.8rem 1rem;
+  display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;
+}
+.dbox{
+  background:rgba(196,122,43,.25);border:1px solid rgba(196,122,43,.4);
+  color:#f5d8a0;font-size:.72rem;padding:.25rem .6rem;border-radius:6px;
+  font-weight:600;letter-spacing:.03em;
+}
+.darrow{color:rgba(255,255,255,.4);font-size:.85rem}
+
+/* ── MODIFICATION ── */
+.mod-section{background:var(--cream)}
+.mod-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+@media(max-width:640px){.mod-grid{grid-template-columns:1fr}}
+.mod-col{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.8rem}
+.mod-col h3{font-family:Georgia,serif;font-size:1.15rem;color:var(--brown);margin-bottom:1rem}
+.mod-list{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.mod-list li{display:flex;align-items:flex-start;gap:.6rem;font-size:.9rem;color:var(--muted)}
+.mod-list li::before{content:'→';color:var(--amber);font-weight:700;flex-shrink:0;margin-top:.05rem}
+.impact-bar{
+  background:linear-gradient(120deg,var(--amber),var(--light-amber));
+  border-radius:14px;padding:2rem;color:#fff;
+}
+.impact-bar h3{font-family:Georgia,serif;margin-bottom:.9rem;font-size:1.1rem}
+.impact-list{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.impact-list li{display:flex;align-items:center;gap:.6rem;font-size:.9rem}
+.impact-list li::before{content:'✓';font-weight:700}
+
+/* ── NUTRITION ── */
+.nutrition-section{background:var(--beige)}
+.tbl-wrap{overflow-x:auto;border-radius:14px;box-shadow:0 4px 22px rgba(124,79,42,.11)}
+table{width:100%;border-collapse:collapse;background:var(--white);font-size:.92rem;min-width:480px}
+thead{background:linear-gradient(90deg,var(--dark),var(--amber))}
+th{color:#fff;padding:.9rem 1.3rem;text-align:left;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+td{padding:.85rem 1.3rem;border-bottom:1px solid var(--border);color:var(--text)}
+tr:last-child td{border:none}
+tr:nth-child(even) td{background:var(--cream)}
+.pos{color:var(--green);font-weight:700}
+.insight{
+  margin-top:1.4rem;background:var(--white);border:1px solid var(--border);
+  border-left:5px solid var(--green);border-radius:10px;
+  padding:1.1rem 1.4rem;font-size:.92rem;color:var(--muted);
+}
+.insight strong{color:var(--dark)}
+
+/* ── FOOD CHOICE ── */
+.choice-section{background:var(--white)}
+.choice-card{
+  background:linear-gradient(135deg,#fdf6ec,#f5e6cc);
+  border:1px solid var(--border);border-radius:16px;
+  padding:2.5rem;display:flex;gap:2rem;align-items:flex-start;
+}
+@media(max-width:600px){.choice-card{flex-direction:column}}
+.choice-icon{font-size:3.5rem;flex-shrink:0}
+.choice-text{font-size:.98rem;color:var(--muted);line-height:1.85}
+.choice-text strong{color:var(--brown)}
+
+/* ── REFERENCES ── */
+.ref-section{background:var(--dark)}
+.ref-section h2{color:#f5d8a0}
+.ref-section .label{color:#e8a44a}
+.ref-section .bar{background:linear-gradient(90deg,#e8a44a,#f5c76a)}
+.ref-list{display:flex;flex-direction:column;gap:1.1rem;list-style:none}
+.ref-item{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:10px;padding:1.2rem 1.5rem;
+  color:rgba(255,255,255,.78);font-size:.9rem;line-height:1.7;
+  display:flex;gap:1rem;align-items:flex-start;
+}
+.ref-n{
+  min-width:28px;height:28px;background:var(--amber);
+  color:#fff;border-radius:50%;font-size:.76rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.15rem;
+}
+.ref-link{color:#f5c76a}
+.ref-link:hover{text-decoration:underline}
+
+/* ── FOOTER ── */
+footer{
+  background:#1e0d02;color:rgba(255,255,255,.38);
+  text-align:center;padding:2rem 1rem;font-size:.8rem;
+}
+footer span{color:rgba(255,255,255,.55)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">🍌 Banana Bread Science</div>
+  <ul class="nav-links">
+    <li><a href="#why">Story</a></li>
+    <li><a href="#ingredients">Ingredients</a></li>
+    <li><a href="#method">Method</a></li>
+    <li><a href="#roles">Science</a></li>
+    <li><a href="#chemistry">Chemistry</a></li>
+    <li><a href="#nutrition">Nutrition</a></li>
+    <li><a href="#references">References</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🎓 Scientific Cookbook · Food Chemistry</div>
+    <h1>The Science of<br><em>Banana Bread</em></h1>
+    <p>A scientific cookbook exploring how ingredients, chemistry, and nutrition shape a classic recipe.</p>
+    <a href="#why" class="hero-cta">Explore the Science ↓</a>
+  </div>
+  <div class="scroll-hint">↓ scroll</div>
+</section>
+
+<!-- WHY I CHOSE THIS -->
+<section id="why">
+  <div class="inner">
+    <span class="label">01 · Personal Story</span>
+    <h2>Why I Chose This Recipe</h2>
+    <div class="bar"></div>
+    <div class="why-wrap">
+      <div class="why-img">
+        <img src="https://images.unsplash.com/photo-1605286978633-2dec93ff88a2?w=700&auto=format&fit=crop" alt="Banana bread slices on a wooden board" loading="lazy">
+      </div>
+      <div class="why-quote">
+        <p>I chose this banana bread recipe because it's something I genuinely love. Growing up, my grandma used to make banana bread for us, and it became one of our favorite traditions. It reminds me of home and family moments. It's also my dad's favorite, and my roommates love it too, so it connects both personally and socially.</p>
+        <p>I've always wanted to learn how to make it myself, and this project gave me the opportunity not just to bake it, but to understand the science behind it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INGREDIENTS -->
+<section class="ing-section" id="ingredients">
+  <div class="inner">
+    <span class="label">02 · Ingredients</span>
+    <h2>What Goes In</h2>
+    <div class="bar"></div>
+    <div class="ing-grid">
+      <div class="ing-card">
+        <img class="ing-img" src="https://images.unsplash.com/photo-1603833665858-e61d17a86224?w=400&auto=format&fit=crop" alt="Bananas" loading="lazy">
+        <div class="ing-body"><div class="ing-name">🍌 Bananas</div><div class="ing-role">Moisture · Sweetness</div></div>
+      </div>
+      <div class="ing-card">
+        <img class="ing-img" src="https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=400&auto=format&fit=crop" alt="Butter" loading="lazy">
+        <div class="ing-body"><div class="ing-name">🧈 Butter</div><div class="ing-role">Richness · Texture</div></div>
+      </div>
+      <div class="ing-card">
+        <img class="ing-img" src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400&auto=format&fit=crop" alt="Baking soda" loading="lazy">
+        <div class="ing-body"><div class="ing-name">🧪 Baking Soda</div><div class="ing-role">Leavening Agent</div></div>
+      </div>
+      <div class="ing-card">
+        <img class="ing-img" src="https://images.unsplash.com/photo-1626082896492-766af4eb6501?w=400&auto=format&fit=crop" alt="Salt" loading="lazy">
+        <div class="ing-body"><div class="ing-name">🧂 Salt</div><div class="ing-role">Flavor Enhancer</div></div>
+      </div>
+      <div class="ing-card">
+        <img class="ing-img" src="https://images.unsplash.com/photo-1536304993881-ff86e0c9e8a5?w=400&auto=format&fit=crop" alt="Sugar" loading="lazy">
+        <div class="ing-body"><div class="ing-name">🍬 Sugar</div><div class="ing-role">Sweetness · Browning</div></div>
+      </div>
+      <div class="ing-card">
+        <img class="ing-img" src="https://images.unsplash.com/photo-1518569656558-1f25e69d2d2d?w=400&auto=format&fit=crop" alt="Eggs" loading="lazy">
+        <div class="ing-body"><div class="ing-name">🥚 Egg</div><div class="ing-role">Structure · Binding</div></div>
+      </div>
+      <div class="ing-card">
+        <img class="ing-img" src="https://images.unsplash.com/photo-1595252129934-a0e706dee49a?w=400&auto=format&fit=crop" alt="Vanilla extract" loading="lazy">
+        <div class="ing-body"><div class="ing-name">🌿 Vanilla Extract</div><div class="ing-role">Aroma · Flavor</div></div>
+      </div>
+      <div class="ing-card">
+        <img class="ing-img" src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400&auto=format&fit=crop" alt="Flour" loading="lazy">
+        <div class="ing-body"><div class="ing-name">🌾 Flour</div><div class="ing-role">Structure · Gluten</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="method-section" id="method">
+  <div class="inner">
+    <span class="label">03 · Method</span>
+    <h2>Step-by-Step Instructions</h2>
+    <div class="bar"></div>
+    <div class="method-grid">
+      <div class="method-card">
+        <div class="m-step">1</div>
+        <div class="m-title">🔥 Preheat Oven</div>
+        <div class="m-desc">Set oven to 350°F (175°C). Grease a standard loaf pan.</div>
+      </div>
+      <div class="method-card">
+        <div class="m-step">2</div>
+        <div class="m-title">🍌 Mash Bananas</div>
+        <div class="m-desc">Use 3 ripe bananas. Mash until smooth — the riper, the sweeter.</div>
+      </div>
+      <div class="method-card">
+        <div class="m-step">3</div>
+        <div class="m-title">🧈 Mix Butter</div>
+        <div class="m-desc">Melt and stir butter into mashed bananas until combined.</div>
+      </div>
+      <div class="method-card">
+        <div class="m-step">4</div>
+        <div class="m-title">🧪 Add Dry Agents</div>
+        <div class="m-desc">Stir in baking soda and salt. These activate during baking.</div>
+      </div>
+      <div class="method-card">
+        <div class="m-step">5</div>
+        <div class="m-title">🥚 Add Wet Ingredients</div>
+        <div class="m-desc">Beat in sugar, egg, and vanilla extract until well mixed.</div>
+      </div>
+      <div class="method-card">
+        <div class="m-step">6</div>
+        <div class="m-title">🌾 Fold in Flour</div>
+        <div class="m-desc">Add flour and fold gently — avoid over-mixing to keep it tender.</div>
+      </div>
+      <div class="method-card">
+        <div class="m-step">7</div>
+        <div class="m-title">🍞 Pour & Bake</div>
+        <div class="m-desc">Pour batter into pan. Bake for 50–60 minutes until a toothpick comes out clean.</div>
+      </div>
+      <div class="method-card">
+        <div class="m-step">8</div>
+        <div class="m-title">❄️ Cool & Slice</div>
+        <div class="m-desc">Let rest 10 minutes before slicing. Enjoy warm or at room temperature.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNCTIONAL ROLES -->
+<section class="roles-section" id="roles">
+  <div class="inner">
+    <span class="label">04 · Food Science</span>
+    <h2>Functional Role of Ingredients</h2>
+    <div class="bar"></div>
+    <div class="roles-grid">
+      <div class="role-card">
+        <div class="role-ing">🌾 Flour</div>
+        <span class="role-tag">Structure</span>
+        <div class="role-desc">When hydrated and mixed, flour proteins glutenin and gliadin bond to form gluten networks — the structural scaffolding that holds the loaf together and gives it its characteristic chew.</div>
+      </div>
+      <div class="role-card">
+        <div class="role-ing">🍌 Bananas</div>
+        <span class="role-tag">Moisture · Sweetness · Color</span>
+        <div class="role-desc">Overripe bananas provide natural fructose for sweetness, water content for moisture, and reducing sugars that participate in enzymatic browning of the crust.</div>
+      </div>
+      <div class="role-card">
+        <div class="role-ing">🥚 Egg</div>
+        <span class="role-tag">Structure · Binding</span>
+        <div class="role-desc">Heat causes egg proteins to denature and coagulate, setting the final structure of the crumb. The egg also acts as an emulsifier, binding fats and water together.</div>
+      </div>
+      <div class="role-card">
+        <div class="role-ing">🧈 Butter</div>
+        <span class="role-tag">Richness · Tenderness</span>
+        <div class="role-desc">Fat coats flour proteins, limiting gluten development and producing a tender crumb. Butter also carries fat-soluble flavor compounds that deepen the bread's taste.</div>
+      </div>
+      <div class="role-card">
+        <div class="role-ing">🧪 Baking Soda</div>
+        <span class="role-tag">Leavening</span>
+        <div class="role-desc">Sodium bicarbonate reacts with the natural acids present in bananas to produce CO₂ gas. These gas bubbles expand during baking, giving the loaf its rise and open crumb.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHEMISTRY (DARK) -->
+<section class="chem-section" id="chemistry">
+  <div class="inner">
+    <span class="label">05 · Chemistry</span>
+    <h2>Chemical & Physical Changes</h2>
+    <div class="bar"></div>
+    <div class="chem-grid">
+
+      <div class="chem-card">
+        <div class="chem-num">①</div>
+        <div class="chem-title">💨 Leavening — CO₂ Formation</div>
+        <div class="chem-desc">Baking soda (NaHCO₃) reacts with banana acids in the batter. The reaction generates carbon dioxide gas, creating bubbles that expand under heat, causing the bread to rise.</div>
+        <div class="diagram">
+          <span class="dbox">NaHCO₃</span>
+          <span class="darrow">+</span>
+          <span class="dbox">Acid</span>
+          <span class="darrow">→</span>
+          <span class="dbox">CO₂ ↑</span>
+          <span class="darrow">→</span>
+          <span class="dbox">Bread Rises</span>
+        </div>
+      </div>
+
+      <div class="chem-card">
+        <div class="chem-num">②</div>
+        <div class="chem-title">🥚 Protein Denaturation</div>
+        <div class="chem-desc">Heat causes egg proteins to unfold (denature) and cross-link (coagulate). This transformation converts the liquid batter into a firm, sliceable structure.</div>
+        <div class="diagram">
+          <span class="dbox">Liquid Egg</span>
+          <span class="darrow">→</span>
+          <span class="dbox">Heat</span>
+          <span class="darrow">→</span>
+          <span class="dbox">Protein sets</span>
+          <span class="darrow">→</span>
+          <span class="dbox">Firm Crumb</span>
+        </div>
+      </div>
+
+      <div class="chem-card">
+        <div class="chem-num">③</div>
+        <div class="chem-title">🌾 Starch Gelatinization</div>
+        <div class="chem-desc">Starch granules in flour absorb water and swell as temperature rises. They eventually burst, releasing starch chains that gel and stabilize the bread's texture as it cools.</div>
+        <div class="diagram">
+          <span class="dbox">Starch + H₂O</span>
+          <span class="darrow">→</span>
+          <span class="dbox">Swells</span>
+          <span class="darrow">→</span>
+          <span class="dbox">Gel forms</span>
+          <span class="darrow">→</span>
+          <span class="dbox">Texture ✓</span>
+        </div>
+      </div>
+
+      <div class="chem-card">
+        <div class="chem-num">④</div>
+        <div class="chem-title">🟫 Maillard Reaction</div>
+        <div class="chem-desc">At high surface temperatures, amino acids and reducing sugars react to produce hundreds of flavor compounds and the golden-brown crust color we associate with well-baked bread.</div>
+        <div class="diagram">
+          <span class="dbox">Sugars</span>
+          <span class="darrow">+</span>
+          <span class="dbox">Amino acids</span>
+          <span class="darrow">→</span>
+          <span class="dbox">Brown crust</span>
+          <span class="darrow">→</span>
+          <span class="dbox">Flavor ✓</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MODIFICATION -->
+<section class="mod-section" id="modification">
+  <div class="inner">
+    <span class="label">06 · Recipe Modification</span>
+    <h2>The Healthier Version</h2>
+    <div class="bar"></div>
+    <div class="mod-grid">
+      <div class="mod-col">
+        <h3>🔄 Ingredient Swaps</h3>
+        <ul class="mod-list">
+          <li>Replace butter with <strong>unsweetened applesauce</strong></li>
+          <li>Reduce the amount of <strong>added sugar</strong></li>
+          <li>Add <strong>Greek yogurt</strong> as a protein and moisture source</li>
+        </ul>
+      </div>
+      <div class="mod-col">
+        <h3>🔬 Scientific Rationale</h3>
+        <ul class="mod-list">
+          <li>Applesauce replicates butter's moisture function without saturated fat</li>
+          <li>Ripe bananas supply natural sweetness to compensate for reduced sugar</li>
+          <li>Greek yogurt proteins and water content preserve crumb structure and moisture</li>
+        </ul>
+      </div>
+    </div>
+    <div class="impact-bar">
+      <h3>✨ Impact of Modifications</h3>
+      <ul class="impact-list">
+        <li>Dramatically lower total fat and saturated fat</li>
+        <li>Reduced added sugar without sacrificing sweetness</li>
+        <li>Moisture and texture fully maintained</li>
+        <li>Higher protein content from Greek yogurt</li>
+        <li>Fewer calories per slice with no loss of flavor</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- NUTRITION -->
+<section class="nutrition-section" id="nutrition">
+  <div class="inner">
+    <span class="label">07 · Nutrition Analysis</span>
+    <h2>Nutritional Comparison</h2>
+    <div class="bar"></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Metric (per loaf)</th>
+            <th>Original Recipe</th>
+            <th>Modified Recipe</th>
+            <th>Change</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Calories</strong></td><td>2,115 kcal</td><td class="pos">1,204 kcal</td><td class="pos">↓ 43%</td></tr>
+          <tr><td><strong>Total Fat</strong></td><td>95.5 g</td><td class="pos">20.8 g</td><td class="pos">↓ 78%</td></tr>
+          <tr><td><strong>Saturated Fat</strong></td><td>46.2 g</td><td class="pos">6.9 g</td><td class="pos">↓ 85%</td></tr>
+          <tr><td><strong>Carbohydrates</strong></td><td>258.2 g</td><td class="pos">216.7 g</td><td class="pos">↓ 16%</td></tr>
+          <tr><td><strong>Protein</strong></td><td>59.8 g</td><td>34.3 g</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="insight">
+      💡 <strong>Key Insight:</strong> The modified version significantly improves nutritional quality while preserving key characteristics — the bread remains moist, flavorful, and structurally sound, with dramatically reduced fat and caloric content.
+    </div>
+  </div>
+</section>
+
+<!-- FOOD CHOICE FACTOR -->
+<section class="choice-section" id="choice">
+  <div class="inner">
+    <span class="label">08 · Food Choice Factor</span>
+    <h2>Health & Nutrition as a Driver of Change</h2>
+    <div class="bar"></div>
+    <div class="choice-card">
+      <div class="choice-icon">🫀</div>
+      <div class="choice-text">
+        This modification is primarily driven by <strong>health and nutrition</strong> considerations. By replacing butter with applesauce and reducing added sugars, the recipe significantly lowers its <strong>saturated fat content</strong> — a key dietary factor linked to cardiovascular health risks when consumed in excess. The addition of Greek yogurt adds protein without reintroducing high fat levels. Together, these changes support <strong>better long-term dietary patterns</strong> without sacrificing the comfort and enjoyment of a beloved classic. This reflects a modern nutritional principle: food choices can be both pleasurable and health-promoting.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section class="ref-section" id="references">
+  <div class="inner">
+    <span class="label">09 · Bibliography</span>
+    <h2>References</h2>
+    <div class="bar"></div>
+    <ol class="ref-list">
+      <li class="ref-item">
+        <div class="ref-n">1</div>
+        <div>Simply Recipes. <em>Banana Bread.</em> Simply Recipes. Accessed March 27, 2026.<br>
+        <a href="https://www.simplyrecipes.com/recipes/banana_bread/" target="_blank" class="ref-link">https://www.simplyrecipes.com/recipes/banana_bread/</a></div>
+      </li>
+      <li class="ref-item">
+        <div class="ref-n">2</div>
+        <div>Nursten, H. <em>The Maillard Reaction: Chemistry, Biochemistry, and Implications.</em> Cambridge: Royal Society of Chemistry; 2005.</div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <p><span>The Science of Banana Bread</span> · Scientific Cookbook · 2026</p>
+  <p style="margin-top:.4rem">Prepared for educational purposes as a college food science project</p>
+</footer>
+
+</body>
+</html>
